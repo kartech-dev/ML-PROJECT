@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-surface-800;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-surface-950 text-slate-100 font-sans antialiased;
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.15), transparent),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(139, 92, 246, 0.08), transparent);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-500;
+  }
+}
+
+@layer components {
+  /* ─── Glass Card ─────────────────────────────────── */
+  .glass-card {
+    @apply bg-surface-900/60 backdrop-blur-md border border-white/5 rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-brand-500/30 hover:bg-surface-800/70 hover:shadow-lg hover:shadow-brand-900/20;
+  }
+
+  /* ─── Gradient Text ──────────────────────────────── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent;
+  }
+
+  /* ─── Search Input ───────────────────────────────── */
+  .search-input {
+    @apply w-full bg-surface-900/80 border border-white/10 rounded-2xl px-6 py-4 text-slate-100
+           placeholder-slate-500 outline-none transition-all duration-300
+           focus:border-brand-500/60 focus:ring-2 focus:ring-brand-500/20 focus:bg-surface-800/80;
+    backdrop-filter: blur(12px);
+  }
+
+  /* ─── Badge ──────────────────────────────────────── */
+  .badge-invoice  { @apply bg-accent-amber/15 text-amber-300 border border-amber-500/20; }
+  .badge-customer { @apply bg-accent-emerald/15 text-emerald-300 border border-emerald-500/20; }
+  .badge-order    { @apply bg-accent-cyan/15 text-cyan-300 border border-cyan-500/20; }
+  .badge-paid     { @apply bg-emerald-500/15 text-emerald-300 border border-emerald-500/20; }
+  .badge-overdue  { @apply bg-rose-500/15 text-rose-300 border border-rose-500/20; }
+  .badge-unpaid   { @apply bg-amber-500/15 text-amber-300 border border-amber-500/20; }
+
+  /* ─── Skeleton ───────────────────────────────────── */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #1e293b 25%,
+      #334155 50%,
+      #1e293b 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    @apply rounded-lg;
+  }
+
+  /* ─── Stat Card ──────────────────────────────────── */
+  .stat-card {
+    @apply glass-card p-6 flex flex-col gap-2;
+  }
+
+  /* ─── Button ─────────────────────────────────────── */
+  .btn-primary {
+    @apply px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white rounded-xl font-medium
+           transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 
+           focus:ring-brand-500/50 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 text-slate-400 hover:text-slate-200 hover:bg-white/5 rounded-xl
+           transition-all duration-200 font-medium focus:outline-none;
+  }
+}
